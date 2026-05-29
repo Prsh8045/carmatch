@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Car {
+  id           String   @id @default(cuid())
+  name         String
+  brand        String
+  model        String
+  year         Int
+  price        Int
+  fuelType     String
+  seats        Int
+  mileage      Float
+  safetyRating Int
+  bodyType     String
+  imageUrl     String
+  features     String
+  createdAt    DateTime @default(now())
+  reviews      Review[]
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  carId     String
+  car       Car      @relation(fields: [carId], references: [id], onDelete: Cascade)
+  userName  String
+  rating    Int
+  comment   String
+  createdAt DateTime @default(now())
+}
+
+model Shortlist {
+  id        String   @id @default(cuid())
+  sessionId String   @unique
+  carIds    String
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+}
